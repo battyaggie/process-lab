@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Process Lab VR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--fg:#1b2631;--muted:#5b6876;--line:#cdd5dd;--accent:#b8860b;--accent-fg:#fff;
+  --display:"Barlow Semi Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141b22;--panel:#1d2731;--fg:#e8edf2;--muted:#9aa8b6;--line:#33424f;--accent:#e0b52c;--accent-fg:#1b1a10;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);padding-bottom:40px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1.5px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.topbar-in{max-width:980px;margin:0 auto;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.mode{display:flex;gap:8px;flex-wrap:wrap}
+.mode a{font:600 18px var(--display);text-decoration:none;color:var(--fg);border:1.5px solid var(--line);border-radius:6px;padding:8px 18px}
+.mode a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.nobak{margin:0;font-size:14px;color:var(--muted);flex:1 1 280px;min-width:0}
+.nobak strong{color:var(--fg)}
+.wrap{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-direction:column;gap:16px}
+.wrap.wide{max-width:1400px}
+.kicker{font:600 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(28px,5vw,40px)/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:600 22px var(--display);margin:0}
+p{margin:0;color:var(--muted)}
+.lead{max-width:62ch}
+.choose{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.choose a{color:var(--fg);text-decoration:none;border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;display:block}
+.choose a:hover{border-color:var(--accent)}
+.choose a b{font:600 19px var(--display);display:block}
+.choose a span{color:var(--muted);font-size:14px}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:18px 22px}
+.panel ol{margin:8px 0 0;padding-left:24px;display:flex;flex-direction:column;gap:8px;color:var(--fg)}
+.panel ol li::marker{font-weight:700;color:var(--accent)}
+.warn{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+details.lang{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:10px 16px}
+details.lang summary{cursor:pointer;font:600 18px var(--display)}
+details.lang ul{margin:8px 0 2px;padding-left:20px;color:var(--fg)}
+.btn{font:600 20px var(--display);background:var(--accent);color:var(--accent-fg);border:0;border-radius:6px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.quiet{background:transparent;color:var(--fg);border:1.5px solid var(--line);font-size:15px;padding:6px 12px}
+.btn:focus-visible,.choose a:focus-visible,.mode a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.bar p{flex:1 1 260px;min-width:0}
+#wf{width:100%;height:min(74vh,820px);min-height:520px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.finish{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style></head><body>
+<div class="topbar"><div class="topbar-in">
+  <nav class="mode" id="modes" aria-label="Part"></nav>
+  <p class="nobak"><strong>Please do not use your browser's Back button.</strong> Use the buttons on the page, or you may lose your writing group.</p>
+</div></div>
+
+<div class="wrap" id="app">
+  <header>
+    <p style="margin:0 0 6px;font-size:15px"><a href="/?skip=1" style="color:var(--accent)">← Not the same exercise as your partner? Go back and choose again</a></p>
+    <div class="kicker" id="kicker">Part 2 · VR</div>
+    <h1 id="title">Loading…</h1>
+    <p class="lead" id="lead"></p>
+  </header>
+
+  <section class="choose" id="role" hidden>
+    <h2>What is your job in this part?</h2>
+    <a href="#explainer"><b>I wear the headset</b><span>You see the process in VR. Explain out loud what you see.</span></a>
+    <a href="#notetaker"><b>I take notes</b><span>You do not see the headset view. Listen and write the description.</span></a>
+  </section>
+
+  <section id="explainer" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="panel warn"><h2>Explainer: what to do</h2>
+      <ol>
+        <li>Put on the headset and start <b>Technikum World</b>.</li>
+        <li>Go to the process <b id="exname">of your exercise</b>. Your teacher tells you where to find it.</li>
+        <li>Watch the process. If you need words, use the <b>vocabulary help</b> in the headset.</li>
+        <li>Tell your partner <b>out loud</b> what you see, step by step. Your partner takes notes and may ask questions.</li>
+        <li>Do not show your partner the headset view and do not describe it from memory later. Explain it while you watch.</li>
+        <li>When you reach the end of the process, take off the headset and press the button below.</li>
+      </ol></div>
+    <details class="lang"><summary>Useful language</summary><ul>
+      <li>First, … / Then … / After that … / Finally, …</li>
+      <li>I can see a … that is connected to …</li>
+      <li>The liquid / gas / current flows from … to …</li>
+      <li>The … is heated / cooled / pressed / filtered / removed.</li>
+      <li>Wait, I will say that again. / What I mean is …</li>
+    </ul></details>
+    <div class="finish"><a class="btn" id="end1" href="#">We reached the end: go to Part 3</a></div>
+  </section>
+
+  <section id="notetaker" hidden>
+    <div class="panel warn"><h2>Note-taker: what to do</h2>
+      <ol>
+        <li>Do <b>not</b> look at the headset view. Your partner explains the process to you.</li>
+        <li>Take notes in the writing area below. Join with the class code your teacher gave you, if it asks.</li>
+        <li>Ask questions: <i>Could you repeat that? What happens next? Where does it go from there?</i></li>
+        <li>When your partner reaches the end of the process, press the button below.</li>
+      </ol></div>
+    <div class="bar" style="margin-top:14px"><p id="wnote">Write your notes here. You turn them into the full description in Part 3.</p>
+      <a class="btn quiet" id="wnew" href="https://collab-writing-app-battyaggie.vercel.app/join" target="_blank" rel="noopener">Open in new tab</a></div>
+    <iframe id="wf" title="Collaborative writing" allow="clipboard-read; clipboard-write" style="margin-top:10px"></iframe>
+    <div class="finish" style="margin-top:14px"><a class="btn" id="end2" href="#">We reached the end: go to Part 3</a></div>
+  </section>
+
+  <section class="choose" id="missing" hidden>
+    <h2>Exercise not found</h2>
+    <p>Go back and choose your Studiengang and exercise again, or ask your teacher for the direct link.</p>
+    <a href="/vr/?skip=1"><b>Choose your exercise</b><span>Process Lab VR</span></a>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var id=(new URLSearchParams(location.search)).get("ex")||"", ex=null;
+  var WBASE="https://collab-writing-app-battyaggie.vercel.app/join";
+  var WURL=(function(){try{var c=localStorage.getItem("pl-code");return c?WBASE+"?code="+encodeURIComponent(c):WBASE}catch(e){return WBASE}})();
+  try{$("wnew").href=WURL}catch(e){}
+  var writerUsed=false;
+  function setWriter(on){
+    $("notetaker").hidden=!on;
+    if(on){writerUsed=true; if(!$("wf").getAttribute("src"))$("wf").setAttribute("src",WURL)}
+  }
+  function nav(){
+    var n=$("modes"); n.textContent="";
+    var a=document.createElement("a"); a.href="#"; a.textContent="Part 2 · VR"; a.setAttribute("aria-current","page"); n.appendChild(a);
+    if(ex){var b=document.createElement("a"); b.href=part3(); b.textContent="Part 3"; n.appendChild(b)}
+  }
+  /* Part 3 reuses the existing exercise page on this same site: both students see the process on screen and use the writing app. */
+  function part3(){return ex.path.replace(/\/?$/,"/")+"#review"}
+  function route(){
+    var h=(location.hash||"").replace("#","");
+    ["role","explainer","notetaker","missing"].forEach(function(k){$(k).hidden=true});
+    $("app").classList.remove("wide"); setWriter(false);
+    if(!ex){$("missing").hidden=false;$("title").textContent="Process Lab VR";$("lead").textContent="";return}
+    $("title").textContent=ex.title;
+    if(h==="explainer"){
+      $("kicker").textContent="Part 2 · Explainer"; $("lead").textContent="You are in the headset. Explain what you see.";
+      $("explainer").hidden=false; return}
+    if(h==="notetaker"){
+      $("kicker").textContent="Part 2 · Note-taker"; $("lead").textContent="Your partner explains the process. Take notes.";
+      $("app").classList.add("wide"); setWriter(true); return}
+    $("kicker").textContent="Part 2 · VR";
+    $("lead").textContent="One of you wears the headset and explains the process. The other takes notes. Part 1 (vocabulary) is not needed: the headset has its own vocabulary help.";
+    $("role").hidden=false;
+  }
+  window.addEventListener("hashchange",route);
+  window.addEventListener("beforeunload",function(e){if(writerUsed){e.preventDefault();e.returnValue=""}});
+  fetch("/exercises.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+    ex=d.exercises.filter(function(x){return x.id===id})[0]||null;
+    if(ex){document.title=ex.title+" · Process Lab VR"; $("exname").textContent=ex.title;
+      ["end1","end2"].forEach(function(k){$(k).addEventListener("click",function(e){e.preventDefault();writerUsed=false;location.href=part3()})});
+      $("end1").href=part3(); $("end2").href=part3()}
+    nav(); route();
+  }).catch(function(){$("title").textContent="Process Lab VR";$("lead").textContent="The exercise list could not be loaded. Please reload the page or ask your teacher for the direct link.";});
+})();
+</script>
+</body></html>

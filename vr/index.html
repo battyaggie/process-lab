@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Process Lab VR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--fg:#1b2631;--muted:#5b6876;--line:#cdd5dd;--accent:#b8860b}
+@media (prefers-color-scheme:dark){:root{--bg:#141b22;--panel:#1d2731;--fg:#e8edf2;--muted:#9aa8b6;--line:#33424f;--accent:#e0b52c;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(28px,5vw,40px)/1.1 "Barlow Semi Condensed",sans-serif;margin:0}
+h2{font:600 22px "Barlow Semi Condensed",sans-serif;margin:8px 0 0}
+p{margin:0;color:var(--muted)}
+.kicker{font:600 14px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{display:block;text-align:left;font:inherit;color:inherit;text-decoration:none;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;width:100%;box-sizing:border-box}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card b{font:600 20px/1.2 "Barlow Semi Condensed",sans-serif;display:block;overflow-wrap:anywhere;hyphens:auto}
+.card small{color:var(--muted);display:block;margin-top:2px}
+.list{display:flex;flex-direction:column;gap:10px}
+.list .card b{font-size:22px}
+.back{align-self:flex-start;background:none;border:0;padding:4px 0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline}
+.how{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:14px 18px}
+.how ol{margin:6px 0 0;padding-left:22px;color:var(--fg)}
+.teach{border-top:1.5px solid var(--line);padding-top:16px;margin-top:8px}
+.empty{background:var(--panel);border:1.5px dashed var(--line);border-radius:8px;padding:16px 18px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div><div class="kicker">VR version</div><h1>Process Lab VR</h1></div>
+
+<section class="how">
+  <b>How it works</b>
+  <ol>
+    <li>One of you wears the VR headset and sees the process. This is the <b>Explainer</b>.</li>
+    <li>The other one does not see the headset view. This is the <b>Note-taker</b> and writes the description in the writing app.</li>
+    <li>At the end of the process you write and check the description together at the computer, with the process on the screen.</li>
+  </ol>
+</section>
+
+<section id="step1">
+  <h2>Your Studiengang</h2>
+  <div class="grid" id="programmes" style="margin-top:10px"></div>
+</section>
+
+<section id="step2" hidden>
+  <button class="back" id="back" type="button">← Choose another Studiengang</button>
+  <h2 id="ptitle"></h2>
+  <p>Choose the exercise your teacher gave you.</p>
+  <div class="list" id="exercises" style="margin-top:10px"></div>
+</section>
+
+<section class="teach">
+  <h2>For lecturers</h2>
+  <p>Create classes, get class codes and make the groups in the writing app.</p>
+  <a class="card" href="https://collab-writing-app-battyaggie.vercel.app/teacher/login" target="_blank" rel="noopener" style="margin-top:10px"><b>Lecturer sign-in: create and manage classes</b><small>Opens the writing app in a new tab</small></a>
+</section>
+
+<noscript><p>This page needs JavaScript. Ask your teacher for the direct link to your exercise.</p></noscript>
+</main>
+<script>
+(function(){
+  /* Same sign-in as the video version: class code first (lobby), then back here. */
+  try{if(!localStorage.getItem('pl-code')&&!sessionStorage.getItem('pl-skip')&&location.search.indexOf('skip=1')<0){location.replace('/lobby/');return}
+  if(location.search.indexOf('skip=1')>-1)sessionStorage.setItem('pl-skip','1')}catch(e){}
+  var s1=document.getElementById('step1'), s2=document.getElementById('step2');
+  var pbox=document.getElementById('programmes'), ebox=document.getElementById('exercises');
+  var ptitle=document.getElementById('ptitle'), data=null;
+  function el(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e;}
+  function count(pid){return data.exercises.filter(function(x){return x.programmes.indexOf(pid)>-1;}).length;}
+  function render(){
+    pbox.textContent='';
+    data.programmes.forEach(function(p){
+      var n=count(p.id), b=el('a','card');
+      b.href='#'+p.id;
+      b.appendChild(el('b',null,p.name));
+      b.appendChild(el('small',null,(p.note?p.note+' · ':'')+(n===1?'1 exercise':n+' exercises')));
+      pbox.appendChild(b);
+    });
+    route();
+  }
+  function route(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    var p=data.programmes.filter(function(x){return x.id===id;})[0];
+    if(!p){s1.hidden=false;s2.hidden=true;document.title='Process Lab VR';return;}
+    s1.hidden=true;s2.hidden=false;
+    document.title=p.name+' · Process Lab VR';
+    ptitle.textContent=p.name;
+    ebox.textContent='';
+    var list=data.exercises.filter(function(x){return x.programmes.indexOf(p.id)>-1;});
+    if(!list.length){ebox.appendChild(el('div','empty','There are no exercises for this Studiengang yet. Ask your teacher which exercise to do.'));}
+    list.forEach(function(x){
+      var a=el('a','card'); a.href='/vr/exercise/?ex='+encodeURIComponent(x.id);
+      a.appendChild(el('b',null,x.title));
+      a.appendChild(el('small',null,x.summary));
+      ebox.appendChild(a);
+    });
+    window.scrollTo(0,0);
+  }
+  document.getElementById('back').addEventListener('click',function(){location.hash='';});
+  window.addEventListener('hashchange',function(){if(data)route();});
+  fetch('/exercises.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){data=d;render();})
+  .catch(function(){pbox.appendChild(el('div','empty','The exercise list could not be loaded. Please reload the page or ask your teacher for the direct link.'));});
+})();
+</script>
+</body></html>
