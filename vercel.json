@@ -12,7 +12,7 @@
       ]
     }
   ],
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [
@@ -21,7 +21,8 @@
           "value": "process-lab-vr.vercel.app"
         }
       ],
-      "destination": "/vr/index.html"
+      "destination": "/vr/",
+      "permanent": false
     }
   ]
 }
