@@ -1,0 +1,387 @@
+{
+ "labs": {
+  "biomedical": [
+   "4.10",
+   "LIFE SCIENCE ENGINEERING"
+  ],
+  "computerscience": [
+   "4.11",
+   "COMPUTER SCIENCE & APPLIED MATHEMATICS"
+  ],
+  "industrial": [
+   "4.12",
+   "INDUSTRIAL ENGINEERING"
+  ],
+  "electronics": [
+   "4.09",
+   "ELECTRONIC ENGINEERING & ENTREPRENEURSHIP"
+  ]
+ },
+ "programmes": {
+  "biomedical-engineering": [
+   "biomedical",
+   "BIOMEDICAL ENGINEERING"
+  ],
+  "sports-engineering": [
+   "biomedical",
+   "SPORTS ENGINEERING AND ERGONOMICS"
+  ],
+  "environmental-bioprocess": [
+   "biomedical",
+   "SUSTAINABLE ENVIRONMENTAL AND BIOPROCESS ENGINEERING"
+  ],
+  "business-informatics": [
+   "computerscience",
+   "BUSINESS INFORMATICS"
+  ],
+  "computer-science": [
+   "computerscience",
+   "COMPUTER SCIENCE"
+  ],
+  "hydrogen-engineering": [
+   "industrial",
+   "HYDROGEN ENGINEERING"
+  ],
+  "international-business": [
+   "industrial",
+   "INTERNATIONAL BUSINESS AND ENGINEERING"
+  ],
+  "mechanical-engineering": [
+   "industrial",
+   "MECHANICAL ENGINEERING"
+  ],
+  "mechatronics-robotics": [
+   "industrial",
+   "MECHATRONICS / ROBOTICS"
+  ],
+  "renewable-energies": [
+   "industrial",
+   "RENEWABLE ENERGIES"
+  ],
+  "electronic-engineering": [
+   "electronics",
+   "ELECTRONIC ENGINEERING"
+  ],
+  "ict-systems": [
+   "electronics",
+   "INFORMATION AND COMMUNICATION SYSTEMS AND SERVICES"
+  ]
+ },
+ "webProgrammes": {
+  "biomedical-engineering": "biomedical-engineering",
+  "elektronik": "electronic-engineering",
+  "erneuerbare-energien": "renewable-energies",
+  "human-factors-and-sports-engineering": "sports-engineering",
+  "informatik": "computer-science",
+  "informations-und-kommunikationssysteme": "ict-systems",
+  "internationales-wirtschaftsingenieurwesen": "international-business",
+  "maschinenbau": "mechanical-engineering",
+  "mechatronik-und-robotik": "mechatronics-robotics",
+  "nachhaltige-umwelt-und-bioprozesstechnik": "environmental-bioprocess",
+  "wasserstofftechnik": "hydrogen-engineering",
+  "wirtschaftsinformatik": "business-informatics"
+ },
+ "exercises": {
+  "claus": {
+   "title": "CLAUS PROCESS",
+   "lab": "industrial",
+   "programmes": []
+  },
+  "vmodel": {
+   "title": "MECHATRONIC V-MODEL",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics"
+   ]
+  },
+  "pcr": {
+   "title": "PCR",
+   "lab": "biomedical",
+   "programmes": [
+    "biomedical-engineering"
+   ]
+  },
+  "hemodialysis": {
+   "title": "HEMODIALYSIS",
+   "lab": "biomedical",
+   "programmes": [
+    "biomedical-engineering"
+   ]
+  },
+  "autoclave": {
+   "title": "AUTOCLAVE",
+   "lab": "biomedical",
+   "programmes": [
+    "biomedical-engineering"
+   ]
+  },
+  "hipimplant": {
+   "title": "HIP IMPLANT PRODUCTION",
+   "lab": "biomedical",
+   "programmes": [
+    "biomedical-engineering",
+    "mechanical-engineering"
+   ]
+  },
+  "visionpickandplace": {
+   "title": "VISION-GUIDED PICK AND PLACE",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics"
+   ]
+  },
+  "bottlingline": {
+   "title": "BOTTLING LINE",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics",
+    "international-business"
+   ]
+  },
+  "mobilerobotnavigation": {
+   "title": "MOBILE ROBOT NAVIGATION",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics",
+    "computer-science"
+   ]
+  },
+  "pemelectrolysis": {
+   "title": "PEM ELECTROLYSIS",
+   "lab": "industrial",
+   "programmes": [
+    "hydrogen-engineering",
+    "renewable-energies"
+   ]
+  },
+  "fuelcellvehicle": {
+   "title": "FUEL CELL VEHICLE",
+   "lab": "industrial",
+   "programmes": [
+    "hydrogen-engineering",
+    "electronic-engineering"
+   ]
+  },
+  "hydrogenrefueling": {
+   "title": "HYDROGEN REFUELING",
+   "lab": "industrial",
+   "programmes": [
+    "hydrogen-engineering"
+   ]
+  },
+  "cncmilling": {
+   "title": "CNC MILLING",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics",
+    "mechanical-engineering"
+   ]
+  },
+  "hydraulicpress": {
+   "title": "HYDRAULIC PRESS",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics",
+    "mechanical-engineering"
+   ]
+  },
+  "smtline": {
+   "title": "SMT LINE",
+   "lab": "industrial",
+   "programmes": [
+    "mechatronics-robotics",
+    "electronic-engineering"
+   ]
+  },
+  "sandcasting": {
+   "title": "SAND CASTING",
+   "lab": "industrial",
+   "programmes": [
+    "mechanical-engineering",
+    "international-business"
+   ]
+  },
+  "injectionmolding": {
+   "title": "INJECTION MOLDING",
+   "lab": "industrial",
+   "programmes": [
+    "mechanical-engineering",
+    "international-business"
+   ]
+  },
+  "carbonbikeframe": {
+   "title": "CARBON BIKE FRAME",
+   "lab": "biomedical",
+   "programmes": [
+    "sports-engineering",
+    "mechanical-engineering"
+   ]
+  },
+  "fiberopticlink": {
+   "title": "FIBER-OPTIC DATA LINK",
+   "lab": "electronics",
+   "programmes": [
+    "ict-systems",
+    "electronic-engineering"
+   ]
+  },
+  "windturbine": {
+   "title": "WIND TURBINE",
+   "lab": "industrial",
+   "programmes": [
+    "renewable-energies"
+   ]
+  },
+  "securewebpage": {
+   "title": "SECURE WEB PAGE",
+   "lab": "computerscience",
+   "programmes": [
+    "computer-science",
+    "business-informatics",
+    "ict-systems"
+   ]
+  },
+  "containersupplychain": {
+   "title": "CONTAINER SUPPLY CHAIN",
+   "lab": "industrial",
+   "programmes": [
+    "international-business",
+    "business-informatics"
+   ]
+  },
+  "wastewatertreatment": {
+   "title": "WASTEWATER TREATMENT",
+   "lab": "biomedical",
+   "programmes": [
+    "environmental-bioprocess"
+   ]
+  },
+  "gaitanalysis": {
+   "title": "WALKING IN THE MOTION-CAPTURE LAB",
+   "lab": "biomedical",
+   "programmes": [
+    "sports-engineering",
+    "biomedical-engineering"
+   ]
+  },
+  "ordertocash": {
+   "title": "ORDER TO CASH PROCESS",
+   "lab": "computerscience",
+   "programmes": [
+    "business-informatics",
+    "international-business"
+   ]
+  },
+  "evfastcharger": {
+   "title": "DC FAST CHARGING PROCESS",
+   "lab": "electronics",
+   "programmes": [
+    "electronic-engineering",
+    "renewable-energies",
+    "hydrogen-engineering"
+   ]
+  },
+  "pumpedstorage": {
+   "title": "PUMPED STORAGE POWER PLANT",
+   "lab": "industrial",
+   "programmes": [
+    "renewable-energies"
+   ]
+  },
+  "cicdpipeline": {
+   "title": "CI/CD PIPELINE",
+   "lab": "computerscience",
+   "programmes": [
+    "computer-science",
+    "business-informatics"
+   ]
+  },
+  "voipcall": {
+   "title": "VOIP CALL",
+   "lab": "electronics",
+   "programmes": [
+    "ict-systems"
+   ]
+  },
+  "kanbanloop": {
+   "title": "KANBAN LOOP",
+   "lab": "industrial",
+   "programmes": [
+    "international-business",
+    "mechanical-engineering"
+   ]
+  },
+  "bioreactor": {
+   "title": "BIOREACTOR",
+   "lab": "biomedical",
+   "programmes": [
+    "environmental-bioprocess",
+    "biomedical-engineering"
+   ]
+  },
+  "helmetimpacttest": {
+   "title": "HELMET IMPACT TEST",
+   "lab": "biomedical",
+   "programmes": [
+    "sports-engineering",
+    "mechanical-engineering"
+   ]
+  },
+  "iotdatapath": {
+   "title": "IOT DATA PATH",
+   "lab": "electronics",
+   "programmes": [
+    "electronic-engineering",
+    "ict-systems"
+   ]
+  },
+  "etldashboard": {
+   "title": "ETL DASHBOARD",
+   "lab": "computerscience",
+   "programmes": [
+    "business-informatics",
+    "computer-science"
+   ]
+  },
+  "biogasplant": {
+   "title": "BIOGAS PLANT",
+   "lab": "industrial",
+   "programmes": [
+    "renewable-energies",
+    "environmental-bioprocess"
+   ]
+  },
+  "compilingprogram": {
+   "title": "COMPILING A PROGRAM",
+   "lab": "computerscience",
+   "programmes": [
+    "computer-science"
+   ]
+  },
+  "vpntunnel": {
+   "title": "VPN TUNNEL",
+   "lab": "electronics",
+   "programmes": [
+    "ict-systems",
+    "computer-science"
+   ]
+  },
+  "petrecycling": {
+   "title": "PET RECYCLING",
+   "lab": "biomedical",
+   "programmes": [
+    "environmental-bioprocess",
+    "international-business"
+   ]
+  },
+  "scrumsprint": {
+   "title": "SCRUM SPRINT",
+   "lab": "computerscience",
+   "programmes": [
+    "business-informatics",
+    "computer-science",
+    "international-business"
+   ]
+  }
+ }
+}

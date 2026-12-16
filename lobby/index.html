@@ -66,7 +66,7 @@ input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--a
   function set(v){try{if(v)localStorage.setItem(K,v);else localStorage.removeItem(K)}catch(e){}}
   function show(code){
     $("s1").hidden=!!code; $("s2").hidden=!code;
-    if(code){$("wf").src=BASE+"?code="+encodeURIComponent(code)} else {$("wf").removeAttribute("src");$("code").focus()}
+    if(code){$("wf").src=BASE+"?code="+encodeURIComponent(code)+"&resume=1"} else {$("wf").removeAttribute("src");$("code").focus()}
   }
   $("f").addEventListener("submit",function(e){
     e.preventDefault();
