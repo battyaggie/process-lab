@@ -42,6 +42,12 @@ details.lang ul{margin:8px 0 2px;padding-left:20px;color:var(--fg)}
 .bar p{flex:1 1 260px;min-width:0}
 #wf{width:100%;height:min(74vh,820px);min-height:520px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
 .finish{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tell{background:var(--panel);border:2.5px solid var(--accent);border-radius:8px;padding:18px 22px}
+.tell h2{font-size:24px}
+.tell ol{margin:10px 0 0;padding-left:26px;display:flex;flex-direction:column;gap:6px;color:var(--fg);font-size:18px}
+.tell ol li::marker{font-weight:700;color:var(--accent)}
+.tell b{font-family:var(--display);font-size:20px;letter-spacing:.02em}
+.tell p{margin-top:10px}
 </style></head><body>
 <div class="topbar"><div class="topbar-in">
   <nav class="mode" id="modes" aria-label="Part"></nav>
@@ -50,51 +56,31 @@ details.lang ul{margin:8px 0 2px;padding-left:20px;color:var(--fg)}
 
 <div class="wrap" id="app">
   <header>
-    <p style="margin:0 0 6px;font-size:15px"><a href="/?skip=1" style="color:var(--accent)">← Not the same exercise as your partner? Go back and choose again</a></p>
-    <div class="kicker" id="kicker">Part 2 · VR</div>
+    <div class="kicker">Part 2 · Note-taker</div>
     <h1 id="title">Loading…</h1>
-    <p class="lead" id="lead"></p>
+    <p class="lead" id="lead">Your partner wears the headset and explains the process. You take notes here.</p>
   </header>
 
-  <section class="choose" id="role" hidden>
-    <h2>What is your job in this part?</h2>
-    <a href="#explainer"><b>I wear the headset</b><span>You see the process in VR. Explain out loud what you see.</span></a>
-    <a href="#notetaker"><b>I take notes</b><span>You do not see the headset view. Listen and write the description.</span></a>
-  </section>
+  <section id="main" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="tell" id="tell">
+      <h2>First, read this out to your Explainer</h2>
+      <ol id="path"></ol>
+      <p>Then the Explainer watches the process and tells you, step by step, what happens. The headset has its own vocabulary help.</p>
+    </div>
 
-  <section id="explainer" hidden style="display:flex;flex-direction:column;gap:14px">
-    <div class="panel warn"><h2>Explainer: what to do</h2>
-      <ol>
-        <li>Put on the headset and start <b>Technikum World</b>.</li>
-        <li>Go to your faculty's lab on the <b>4th floor</b> and choose your <b>degree programme</b> from the menu in the room.</li>
-        <li>In the headset, find the process <b id="exname">of your exercise</b> and start it. You and your partner have agreed on it on this site.</li>
-        <li>Watch the process. If you need words, use the <b>vocabulary help</b> in the headset.</li>
-        <li>Tell your partner <b>out loud</b> what you see, step by step. Your partner takes notes and may ask questions.</li>
-        <li>Do not show your partner the headset view and do not describe it from memory later. Explain it while you watch.</li>
-        <li>When you reach the end of the process, take off the headset and press the button below.</li>
-      </ol></div>
-    <details class="lang"><summary>Useful language</summary><ul>
-      <li>First, … / Then … / After that … / Finally, …</li>
-      <li>I can see a … that is connected to …</li>
-      <li>The liquid / gas / current flows from … to …</li>
-      <li>The … is heated / cooled / pressed / filtered / removed.</li>
-      <li>Wait, I will say that again. / What I mean is …</li>
-    </ul></details>
-    <div class="finish"><a class="btn" id="end1" href="#">We reached the end: go to Part 3</a></div>
-  </section>
-
-  <section id="notetaker" hidden>
     <div class="panel warn"><h2>Note-taker: what to do</h2>
       <ol>
         <li>Do <b>not</b> look at the headset view. Your partner explains the process to you.</li>
-        <li>Take notes in the writing area below. Join with the class code your teacher gave you, if it asks.</li>
+        <li>Take notes in the writing area below. It opens in your group; you do not need to sign in again.</li>
         <li>Ask questions: <i>Could you repeat that? What happens next? Where does it go from there?</i></li>
-        <li>When your partner reaches the end of the process, press the button below.</li>
+        <li>When your partner reaches the end, they take off the headset and sit with you. Then press the button below. Part 3 works best on a laptop, so you can watch the process clips together.</li>
       </ol></div>
-    <div class="bar" style="margin-top:14px"><p id="wnote">Write your notes here. You turn them into the full description in Part 3.</p>
+
+    <div class="bar"><p id="wnote">Write your notes here. You turn them into the full description in Part 3.</p>
       <a class="btn quiet" id="wnew" href="https://collab-writing-app-battyaggie.vercel.app/join" target="_blank" rel="noopener">Open in new tab</a></div>
-    <iframe id="wf" title="Collaborative writing" allow="clipboard-read; clipboard-write" style="margin-top:10px"></iframe>
-    <div class="finish" style="margin-top:14px"><a class="btn" id="end2" href="#">We reached the end: go to Part 3</a></div>
+    <iframe id="wf" title="Collaborative writing" allow="clipboard-read; clipboard-write"></iframe>
+    <div class="finish"><a class="btn" id="end" href="#">We reached the end: go to Part 3</a></div>
+    <p style="font-size:15px"><a id="again" href="/vr/?skip=1" style="color:var(--accent)">Chose the wrong exercise? Choose again</a></p>
   </section>
 
   <section class="choose" id="missing" hidden>
@@ -107,46 +93,47 @@ details.lang ul{margin:8px 0 2px;padding-left:20px;color:var(--fg)}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var id=(new URLSearchParams(location.search)).get("ex")||"", ex=null;
+  var q=new URLSearchParams(location.search), id=q.get("ex")||"", prog=q.get("p")||"", ex=null;
   var WBASE="https://collab-writing-app-battyaggie.vercel.app/join";
-  var WURL=(function(){try{var c=localStorage.getItem("pl-code");return c?WBASE+"?code="+encodeURIComponent(c):WBASE}catch(e){return WBASE}})();
+  /* resume=1: the writing app goes straight back to the group if this laptop already joined (no second PIN). */
+  var WURL=(function(){try{var c=localStorage.getItem("pl-code");return c?WBASE+"?code="+encodeURIComponent(c)+"&resume=1":WBASE}catch(e){return WBASE}})();
   try{$("wnew").href=WURL}catch(e){}
-  var writerUsed=false;
-  function setWriter(on){
-    $("notetaker").hidden=!on;
-    if(on){writerUsed=true; if(!$("wf").getAttribute("src"))$("wf").setAttribute("src",WURL)}
+  var leaving=false;
+  function part3(){return ex.path.replace(/\/?$/,"/")+"#review"}
+  function li(parts){var l=document.createElement("li");parts.forEach(function(x){if(typeof x==="string")l.appendChild(document.createTextNode(x));else{var b=document.createElement("b");b.textContent=x.b;l.appendChild(b)}});return l}
+  /* The way through the lab board in Technikum World, from vr/headset.json (made from the headset's own exercise list). */
+  function fillPath(hs){
+    var ol=$("path"); ol.textContent="";
+    var h=hs&&hs.exercises[ex.id];
+    if(!h){ol.appendChild(li(["Go to your faculty's lab on the 4th floor, choose ",{b:"PROCESS"},", then ",{b:ex.title.toUpperCase()},"."]));return}
+    var hp=hs.webProgrammes[prog]||"", lab=h.lab, pname="ALL PROGRAMMES";
+    if(hp&&h.programmes.indexOf(hp)>-1){lab=hs.programmes[hp][0];pname=hs.programmes[hp][1]}
+    else if(hp&&!h.programmes.length&&hs.programmes[hp][0]===h.lab){pname=hs.programmes[hp][1]}
+    var L=hs.labs[lab]||["4th floor","your faculty's lab"];
+    ol.appendChild(li(["Put on the headset, start Technikum World and go to room ",{b:L[0]}," on the 4th floor: ",{b:L[1]},"."]));
+    ol.appendChild(li(["On the board in the lab, choose ",{b:pname},"."]));
+    ol.appendChild(li(["Choose ",{b:"PROCESS"},", then ",{b:h.title},"."]));
   }
   function nav(){
     var n=$("modes"); n.textContent="";
     var a=document.createElement("a"); a.href="#"; a.textContent="Part 2 · VR"; a.setAttribute("aria-current","page"); n.appendChild(a);
-    if(ex){var b=document.createElement("a"); b.href=part3(); b.textContent="Part 3"; n.appendChild(b)}
+    if(ex){var b=document.createElement("a"); b.href=part3(); b.textContent="Part 3"; b.addEventListener("click",function(){leaving=true}); n.appendChild(b)}
   }
-  /* Part 3 reuses the existing exercise page on this same site: both students see the process on screen and use the writing app. */
-  function part3(){return ex.path.replace(/\/?$/,"/")+"#review"}
-  function route(){
-    var h=(location.hash||"").replace("#","");
-    ["role","explainer","notetaker","missing"].forEach(function(k){$(k).hidden=true});
-    $("app").classList.remove("wide"); setWriter(false);
+  window.addEventListener("beforeunload",function(e){if(!leaving&&$("wf").getAttribute("src")){e.preventDefault();e.returnValue=""}});
+  Promise.all([
+    fetch("/exercises.json",{cache:"no-cache"}).then(function(r){return r.json()}),
+    fetch("/vr/headset.json",{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})
+  ]).then(function(r){
+    ex=r[0].exercises.filter(function(x){return x.id===id})[0]||null;
+    nav();
     if(!ex){$("missing").hidden=false;$("title").textContent="Process Lab VR";$("lead").textContent="";return}
-    $("title").textContent=ex.title;
-    if(h==="explainer"){
-      $("kicker").textContent="Part 2 · Explainer"; $("lead").textContent="You are in the headset. Explain what you see.";
-      $("explainer").hidden=false; return}
-    if(h==="notetaker"){
-      $("kicker").textContent="Part 2 · Note-taker"; $("lead").textContent="Your partner explains the process. Take notes.";
-      $("app").classList.add("wide"); setWriter(true); return}
-    $("kicker").textContent="Part 2 · VR";
-    $("lead").textContent="One of you wears the headset and explains the process. The other takes notes. Part 1 (vocabulary) is not needed: the headset has its own vocabulary help.";
-    $("role").hidden=false;
-  }
-  window.addEventListener("hashchange",route);
-  window.addEventListener("beforeunload",function(e){if(writerUsed){e.preventDefault();e.returnValue=""}});
-  fetch("/exercises.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-    ex=d.exercises.filter(function(x){return x.id===id})[0]||null;
-    if(ex){document.title=ex.title+" · Process Lab VR"; $("exname").textContent=ex.title;
-      ["end1","end2"].forEach(function(k){$(k).addEventListener("click",function(e){e.preventDefault();writerUsed=false;location.href=part3()})});
-      $("end1").href=part3(); $("end2").href=part3()}
-    nav(); route();
+    document.title=ex.title+" · Process Lab VR"; $("title").textContent=ex.title;
+    if(prog)$("again").href="/vr/?skip=1#"+encodeURIComponent(prog);
+    fillPath(r[1]);
+    $("app").classList.add("wide"); $("main").hidden=false;
+    $("wf").setAttribute("src",WURL);
+    $("end").href=part3();
+    $("end").addEventListener("click",function(){leaving=true});
   }).catch(function(){$("title").textContent="Process Lab VR";$("lead").textContent="The exercise list could not be loaded. Please reload the page or ask your teacher for the direct link.";});
 })();
 </script>

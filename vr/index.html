@@ -89,7 +89,7 @@ p{margin:0;color:var(--muted)}
     var list=data.exercises.filter(function(x){return x.programmes.indexOf(p.id)>-1;});
     if(!list.length){ebox.appendChild(el('div','empty','There are no exercises for this Studiengang yet. Ask your teacher which exercise to do.'));}
     list.forEach(function(x){
-      var a=el('a','card'); a.href='/vr/exercise/?ex='+encodeURIComponent(x.id);
+      var a=el('a','card'); a.href='/vr/exercise/?ex='+encodeURIComponent(x.id)+'&p='+encodeURIComponent(p.id);
       a.appendChild(el('b',null,x.title));
       a.appendChild(el('small',null,x.summary));
       ebox.appendChild(a);
